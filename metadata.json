@@ -1,0 +1,6 @@
+{
+  "name": "Christmas Crafts",
+  "description": "Christmas Crafts — A Christmas Upcycling Makeathon on 10th Dec at Room 116, Main Block, 12:00 PM.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
