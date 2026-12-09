@@ -2,6 +2,204 @@ interface CraftDiagramSvgProps {
   type: 'trees' | 'ornaments' | 'santa' | 'sculpture' | 'decoration' | 'wearable';
 }
 
+export function HeroBlueprintSvg() {
+  return (
+    <div className="relative flex h-full w-full items-center justify-center bg-[#EFEAE0]">
+      <svg
+        viewBox="0 0 560 420"
+        className="h-full w-full"
+        preserveAspectRatio="xMidYMid slice"
+        aria-label="Geometric maker-blueprint illustration featuring layered newspaper Christmas trees, a paper star ornament, a Santa tube figure, and brass craft scissors"
+        role="img"
+      >
+        <defs>
+          <pattern
+            id="grid-hero-blueprint"
+            width="24"
+            height="24"
+            patternUnits="userSpaceOnUse"
+          >
+            <path
+              d="M 24 0 L 0 0 0 24"
+              fill="none"
+              stroke="#D6CEBE"
+              strokeWidth="0.8"
+            />
+          </pattern>
+        </defs>
+        <rect width="560" height="420" fill="url(#grid-hero-blueprint)" />
+
+        {/* Subtle drafting border marks */}
+        <g stroke="#B8AF9E" strokeWidth="1" fill="none">
+          <path d="M 24 38 V 24 H 38" />
+          <path d="M 522 24 H 536 V 38" />
+          <path d="M 24 342 V 356 H 38" />
+          <path d="M 522 356 H 536 V 342" />
+        </g>
+
+        <text
+          x="36"
+          y="42"
+          fill="#5C625D"
+          fontSize="11"
+          fontFamily="monospace"
+          letterSpacing="0.06em"
+        >
+          FIG. 00 · CHRISTMAS CRAFTS WORKBENCH BLUEPRINT
+        </text>
+
+        {/* Left: Layered Newspaper Pine Tree */}
+        <g
+          stroke="#143628"
+          strokeWidth="2"
+          fill="none"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <polygon points="150,92 106,154 194,154" fill="#E3D9C6" />
+          <polygon points="150,136 86,216 214,216" fill="#D8CCB4" />
+          <polygon points="150,192 66,286 234,286" fill="#E3D9C6" />
+          <rect
+            x="132"
+            y="286"
+            width="36"
+            height="42"
+            fill="#B8862D"
+            fillOpacity="0.35"
+          />
+          <line
+            x1="150"
+            y1="92"
+            x2="150"
+            y2="328"
+            stroke="#9A9182"
+            strokeDasharray="4 4"
+            strokeWidth="1.25"
+          />
+          {/* Gold Topper Star */}
+          <polygon
+            points="150,62 156,75 170,76 159,85 162,98 150,90 138,98 141,85 130,76 144,75"
+            fill="#B8862D"
+            fillOpacity="0.65"
+            stroke="#9E2A2B"
+            strokeWidth="1.5"
+          />
+        </g>
+
+        {/* Center-Top: Folded Bethlehem Paper Star & Bottle Cap Ornament */}
+        <g
+          stroke="#143628"
+          strokeWidth="1.85"
+          fill="none"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <line
+            x1="310"
+            y1="54"
+            x2="310"
+            y2="88"
+            stroke="#9E2A2B"
+            strokeDasharray="3 3"
+            strokeWidth="1.4"
+          />
+          <polygon
+            points="310,88 327,134 374,152 327,170 310,216 293,170 246,152 293,134"
+            fill="#E3D9C6"
+          />
+          <line
+            x1="310"
+            y1="88"
+            x2="310"
+            y2="216"
+            stroke="#9A9182"
+            strokeDasharray="4 4"
+            strokeWidth="1.2"
+          />
+          <line
+            x1="246"
+            y1="152"
+            x2="374"
+            y2="152"
+            stroke="#9A9182"
+            strokeDasharray="4 4"
+            strokeWidth="1.2"
+          />
+          <circle cx="310" cy="152" r="9" fill="#9E2A2B" fillOpacity="0.28" />
+        </g>
+
+        {/* Right: Cardboard-Tube & Paper-Cone Santa Figure */}
+        <g
+          stroke="#143628"
+          strokeWidth="1.85"
+          fill="none"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <rect
+            x="408"
+            y="194"
+            width="72"
+            height="76"
+            rx="5"
+            fill="#9E2A2B"
+            fillOpacity="0.22"
+          />
+          <line x1="408" y1="234" x2="480" y2="234" strokeWidth="2.4" />
+          <rect
+            x="434"
+            y="225"
+            width="20"
+            height="17"
+            fill="#B8862D"
+            fillOpacity="0.55"
+          />
+          <circle cx="444" cy="168" r="24" fill="#E3D9C6" />
+          <polygon points="424,174 464,174 444,206" fill="#FAF8F3" />
+          <polygon
+            points="444,108 412,158 476,158"
+            fill="#9E2A2B"
+            fillOpacity="0.3"
+          />
+          <rect x="410" y="152" width="68" height="10" rx="5" fill="#FAF8F3" />
+          <circle cx="444" cy="105" r="7" fill="#FAF8F3" />
+        </g>
+
+        {/* Lower-Center-Right: Craft Scissors & Dashed Cut Line Blueprint */}
+        <g
+          stroke="#143628"
+          strokeWidth="1.75"
+          fill="none"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <line
+            x1="256"
+            y1="296"
+            x2="378"
+            y2="296"
+            stroke="#9E2A2B"
+            strokeDasharray="6 5"
+            strokeWidth="1.8"
+          />
+          <circle cx="384" cy="296" r="4" fill="#9E2A2B" stroke="none" />
+          {/* Geometric Scissors */}
+          <path d="M 332 296 L 282 276 L 318 296 Z" fill="#D8CCB4" />
+          <path d="M 332 296 L 282 316 L 318 296 Z" fill="#E3D9C6" />
+          <circle cx="336" cy="283" r="11" fill="#B8862D" fillOpacity="0.35" />
+          <circle cx="336" cy="309" r="11" fill="#B8862D" fillOpacity="0.35" />
+          <circle cx="322" cy="296" r="3.5" fill="#143628" />
+
+          {/* Bottle Cap Medallion */}
+          <circle cx="456" cy="310" r="22" fill="#DFD5C0" strokeDasharray="4 3" />
+          <circle cx="456" cy="310" r="14" fill="#9E2A2B" fillOpacity="0.18" />
+          <circle cx="456" cy="310" r="5" fill="#B8862D" fillOpacity="0.5" />
+        </g>
+      </svg>
+    </div>
+  );
+}
+
 export default function CraftDiagramSvg({ type }: CraftDiagramSvgProps) {
   if (type === 'trees') {
     return (

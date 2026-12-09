@@ -15,10 +15,10 @@ import {
   SANTAS_RULES,
 } from './data/eventData';
 import PaperFoldWorkspace from './components/PaperFoldWorkspace';
-import CraftDiagramSvg from './components/CraftDiagramSvg';
+import CraftDiagramSvg, { HeroBlueprintSvg } from './components/CraftDiagramSvg';
+import FestiveSkyOverlay from './components/FestiveSkyOverlay';
 import {
   FestiveGarlandDivider,
-  GentleSnowfall,
   HollyCornerAccent,
 } from './components/FestiveDecor';
 
@@ -64,6 +64,8 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#F6F4EF] text-[#181C19]">
+      {/* 3D Winter Snowfall & Flying Santa Sleigh with Reindeer */}
+      <FestiveSkyOverlay />
       {/* Festive Holiday Top Border & Clean Header */}
       <div className="h-1 w-full bg-gradient-to-r from-[#143628] via-[#9E2A2B] to-[#C8963E]" />
       <header className="sticky top-0 z-30 border-b border-[#DFD8CA] bg-[#F7F4EC]/95">
@@ -114,9 +116,8 @@ export default function App() {
       </header>
 
       <main id="top">
-        {/* Hero Section with Gentle Winter Snowfall */}
+        {/* Hero Section */}
         <section className="relative overflow-hidden bg-gradient-to-b from-[#F9F5EB] to-[#F6F4EF]">
-          <GentleSnowfall />
           <div className="relative z-10 mx-auto max-w-6xl px-6 pt-12 pb-16 lg:pt-16 lg:pb-20">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-stretch">
             <div className="flex flex-col justify-between lg:col-span-6">
@@ -169,12 +170,7 @@ export default function App() {
 
             <div className="lg:col-span-6">
               <div className="relative h-72 w-full overflow-hidden rounded-xl border border-[#D4CCC0] shadow-sm sm:h-96 lg:h-full lg:min-h-[420px]">
-                <ImageWithFallback
-                  src="/src/assets/images/hero_christmas_makeathon_1796819974193.jpg"
-                  alt="Maker workshop table featuring handmade Christmas trees folded from old newspapers, twine stars, brass scissors, and bottle cap ornaments"
-                  title="Christmas Crafts Maker Table"
-                  className="h-full w-full object-cover"
-                />
+                <HeroBlueprintSvg />
                 <HollyCornerAccent className="pointer-events-none absolute top-3 right-3 h-12 w-12 drop-shadow-sm" />
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent p-5">
                   <p className="font-mono text-xs text-[#F3EFE6] tabular-nums">
