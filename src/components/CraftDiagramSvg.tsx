@@ -1,8 +1,186 @@
 interface CraftDiagramSvgProps {
-  type: 'sculpture' | 'decoration' | 'wearable';
+  type: 'trees' | 'ornaments' | 'santa' | 'sculpture' | 'decoration' | 'wearable';
 }
 
 export default function CraftDiagramSvg({ type }: CraftDiagramSvgProps) {
+  if (type === 'trees') {
+    return (
+      <div className="relative flex h-48 w-full items-center justify-center overflow-hidden rounded-lg border border-[#DDD5C7] bg-[#EFEAE0]">
+        <svg viewBox="0 0 320 180" className="h-full w-full" aria-hidden="true">
+          <defs>
+            <pattern
+              id="grid-trees"
+              width="20"
+              height="20"
+              patternUnits="userSpaceOnUse"
+            >
+              <path
+                d="M 20 0 L 0 0 0 20"
+                fill="none"
+                stroke="#D6CEBE"
+                strokeWidth="0.75"
+              />
+            </pattern>
+          </defs>
+          <rect width="320" height="180" fill="url(#grid-trees)" />
+          {/* Layered Newspaper Pine Trees Blueprint */}
+          <g
+            stroke="#143628"
+            strokeWidth="1.65"
+            fill="none"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            {/* Main Layered Pine Tree */}
+            <polygon points="125,36 102,68 148,68" fill="#E3D9C6" />
+            <polygon points="125,58 92,98 158,98" fill="#D8CCB4" />
+            <polygon points="125,84 82,128 168,128" fill="#E3D9C6" />
+            <rect x="116" y="128" width="18" height="20" fill="#B8862D" fillOpacity="0.35" />
+            {/* Center fold guide & star topper */}
+            <line x1="125" y1="36" x2="125" y2="148" stroke="#9A9182" strokeDasharray="3 3" strokeWidth="1" />
+            <polygon points="125,22 128,28 135,28 129,32 131,38 125,34 119,38 121,32 115,28 122,28" fill="#B8862D" fillOpacity="0.65" stroke="#9E2A2B" strokeWidth="1.2" />
+
+            {/* Accordion Cone Tree Companion */}
+            <polygon points="222,52 192,134 252,134" fill="#9E2A2B" fillOpacity="0.16" />
+            <line x1="222" y1="52" x2="222" y2="134" strokeDasharray="3 3" />
+            <line x1="207" y1="94" x2="237" y2="94" stroke="#9A9182" strokeDasharray="3 3" strokeWidth="1" />
+            <rect x="215" y="134" width="14" height="14" fill="#DFD5C0" />
+          </g>
+          <text
+            x="24"
+            y="164"
+            fill="#5C625D"
+            fontSize="10"
+            fontFamily="monospace"
+          >
+            FIG. 01 · LAYERED PAPER PINES
+          </text>
+        </svg>
+      </div>
+    );
+  }
+
+  if (type === 'ornaments') {
+    return (
+      <div className="relative flex h-48 w-full items-center justify-center overflow-hidden rounded-lg border border-[#DDD5C7] bg-[#EFEAE0]">
+        <svg viewBox="0 0 320 180" className="h-full w-full" aria-hidden="true">
+          <defs>
+            <pattern
+              id="grid-ornaments"
+              width="20"
+              height="20"
+              patternUnits="userSpaceOnUse"
+            >
+              <path
+                d="M 20 0 L 0 0 0 20"
+                fill="none"
+                stroke="#D6CEBE"
+                strokeWidth="0.75"
+              />
+            </pattern>
+          </defs>
+          <rect width="320" height="180" fill="url(#grid-ornaments)" />
+          {/* Paper Star & Bottle Cap Ornament Blueprint */}
+          <g
+            stroke="#143628"
+            strokeWidth="1.65"
+            fill="none"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            {/* Hanging Star */}
+            <line x1="112" y1="16" x2="112" y2="38" stroke="#9E2A2B" strokeDasharray="2 2" strokeWidth="1.2" />
+            <polygon
+              points="112,38 125,74 162,88 125,102 112,138 99,102 62,88 99,74"
+              fill="#E3D9C6"
+            />
+            <line x1="112" y1="38" x2="112" y2="138" stroke="#9A9182" strokeDasharray="3 3" strokeWidth="1" />
+            <line x1="62" y1="88" x2="162" y2="88" stroke="#9A9182" strokeDasharray="3 3" strokeWidth="1" />
+            <circle cx="112" cy="88" r="7" fill="#9E2A2B" fillOpacity="0.24" />
+
+            {/* Bottle Cap Bauble */}
+            <line x1="222" y1="16" x2="222" y2="48" stroke="#9E2A2B" strokeDasharray="2 2" strokeWidth="1.2" />
+            <circle cx="222" cy="52" r="5" fill="#B8862D" fillOpacity="0.45" />
+            <circle cx="222" cy="92" r="34" fill="#DFD5C0" strokeDasharray="4 3" />
+            <circle cx="222" cy="92" r="24" fill="#9E2A2B" fillOpacity="0.18" />
+            <circle cx="222" cy="92" r="10" fill="#B8862D" fillOpacity="0.4" />
+          </g>
+          <text
+            x="24"
+            y="164"
+            fill="#5C625D"
+            fontSize="10"
+            fontFamily="monospace"
+          >
+            FIG. 02 · PAPER STAR &amp; BOTTLE CAP
+          </text>
+        </svg>
+      </div>
+    );
+  }
+
+  if (type === 'santa') {
+    return (
+      <div className="relative flex h-48 w-full items-center justify-center overflow-hidden rounded-lg border border-[#DDD5C7] bg-[#EFEAE0]">
+        <svg viewBox="0 0 320 180" className="h-full w-full" aria-hidden="true">
+          <defs>
+            <pattern
+              id="grid-santa"
+              width="20"
+              height="20"
+              patternUnits="userSpaceOnUse"
+            >
+              <path
+                d="M 20 0 L 0 0 0 20"
+                fill="none"
+                stroke="#D6CEBE"
+                strokeWidth="0.75"
+              />
+            </pattern>
+          </defs>
+          <rect width="320" height="180" fill="url(#grid-santa)" />
+          {/* Cardboard Tube & Paper Cone Santa Blueprint */}
+          <g
+            stroke="#143628"
+            strokeWidth="1.65"
+            fill="none"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            {/* Tube Body */}
+            <rect x="116" y="88" width="56" height="58" rx="4" fill="#9E2A2B" fillOpacity="0.2" />
+            {/* Belt & Buckle */}
+            <line x1="116" y1="118" x2="172" y2="118" strokeWidth="2" />
+            <rect x="137" y="112" width="14" height="12" fill="#B8862D" fillOpacity="0.5" />
+            {/* Head & Beard */}
+            <circle cx="144" cy="70" r="18" fill="#E3D9C6" />
+            <polygon points="128,74 160,74 144,98" fill="#FAF8F3" />
+            {/* Folded Cone Hat */}
+            <polygon points="144,24 120,62 168,62" fill="#9E2A2B" fillOpacity="0.28" />
+            <rect x="118" y="58" width="52" height="8" rx="4" fill="#FAF8F3" />
+            <circle cx="144" cy="22" r="5" fill="#FAF8F3" />
+
+            {/* Side Gift/Tag Shape */}
+            <rect x="206" y="102" width="42" height="44" rx="2" fill="#DFD5C0" />
+            <line x1="227" y1="102" x2="227" y2="146" stroke="#9E2A2B" />
+            <line x1="206" y1="124" x2="248" y2="124" stroke="#9E2A2B" />
+            <circle cx="221" cy="96" r="5" fill="#9E2A2B" fillOpacity="0.2" />
+            <circle cx="233" cy="96" r="5" fill="#9E2A2B" fillOpacity="0.2" />
+          </g>
+          <text
+            x="24"
+            y="164"
+            fill="#5C625D"
+            fontSize="10"
+            fontFamily="monospace"
+          >
+            FIG. 03 · PAPER CONE &amp; TUBE SANTA
+          </text>
+        </svg>
+      </div>
+    );
+  }
+
   if (type === 'sculpture') {
     return (
       <div className="relative flex h-48 w-full items-center justify-center overflow-hidden rounded-lg border border-[#DDD5C7] bg-[#EFEAE0]">

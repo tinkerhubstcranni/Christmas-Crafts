@@ -18,7 +18,7 @@ export const ABOUT_EVENT = {
 };
 
 export const IDEA_REFERENCES_QUOTE =
-  'Christmas trees, handmade ornaments, and Santa figures to creative sculptures, decorations, and wearable art — let your imagination lead the way.';
+  'Christmas trees, handmade ornaments, and Santa figures to creative sculptures, festive decorations, wearable art, or anything you can imagine — let your imagination lead the way!';
 
 export interface IdeaReferenceItem {
   id: string;
@@ -28,7 +28,7 @@ export interface IdeaReferenceItem {
   description: string;
   image?: string;
   imageAlt?: string;
-  svgType?: 'sculpture' | 'decoration' | 'wearable';
+  svgType?: 'trees' | 'ornaments' | 'santa' | 'sculpture' | 'decoration' | 'wearable';
 }
 
 export const IDEA_REFERENCES: IdeaReferenceItem[] = [
@@ -39,8 +39,7 @@ export const IDEA_REFERENCES: IdeaReferenceItem[] = [
     materials: 'Old newspapers · Corrugated cardboard · Jute twine',
     description:
       'Layered cardboard silhouettes, accordion-folded broadsheet cones, and stacked scrap-wood tabletop pines built from everyday packaging.',
-    image: '/src/assets/images/idea_upcycled_trees_1796819973630.jpg',
-    imageAlt: 'Miniature Christmas trees crafted from folded old newspapers, cardboard layers, and twine on a green cutting mat',
+    svgType: 'trees',
   },
   {
     id: 'ornaments',
@@ -49,8 +48,7 @@ export const IDEA_REFERENCES: IdeaReferenceItem[] = [
     materials: 'Bottle caps · Folded newsprint · Scrap fabric & buttons',
     description:
       'Folded paper stars, painted bottle-cap baubles, and stitched cloth medallions ready to hang with recycled thread or jute loops.',
-    image: '/src/assets/images/idea_handmade_ornaments_1796819974591.jpg',
-    imageAlt: 'Handmade Christmas ornaments crafted from bottle caps, folded newsprint stars, and fabric buttons on kraft paper',
+    svgType: 'ornaments',
   },
   {
     id: 'santa',
@@ -59,8 +57,7 @@ export const IDEA_REFERENCES: IdeaReferenceItem[] = [
     materials: 'Cardboard tubes · Red felt scraps · Cotton & paper cones',
     description:
       'Playful workshop characters, tabletop Santas, and miniature reindeer sculpted from paper rolls, bottle lids, and leftover textile offcuts.',
-    image: '/src/assets/images/idea_santa_sculptures_1796819975773.jpg',
-    imageAlt: 'Handmade Santa figures and reindeer built from cardboard tubes, felt scraps, and folded paper cones',
+    svgType: 'santa',
   },
   {
     id: 'sculptures',

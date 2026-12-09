@@ -23,39 +23,39 @@ export const CRAFT_PATTERNS: Record<CraftPatternId, CraftPatternSpec> = {
     steps: [
       {
         stepNumber: 1,
-        title: 'Cut Top-Left Slope',
+        title: 'Cut Top-Left Peak',
         instruction:
-          'Click the glowing dashed cut line to snip away the top-left corner of the newspaper.',
+          'Click the glowing dashed cut line to snip inward and up to the top peak.',
       },
       {
         stepNumber: 2,
-        title: 'Cut Top-Right Slope',
+        title: 'Cut Top-Right Peak',
         instruction:
-          'Click the right dashed guide to trim the top-right peak of your Christmas tree.',
+          'Click the right dashed guide to mirror the top peak of your Christmas tree.',
       },
       {
         stepNumber: 3,
         title: 'Cut Left Pine Tier',
         instruction:
-          'Click the mid-left dashed line to carve out the stepped evergreen branch.',
+          'Click the mid-left dashed path to carve the entire stepped evergreen branch.',
       },
       {
         stepNumber: 4,
         title: 'Cut Right Pine Tier',
         instruction:
-          'Click the mid-right dashed line to mirror the wide pine tier.',
+          'Click the mid-right dashed path to mirror the wide pine branch.',
       },
       {
         stepNumber: 5,
-        title: 'Trim Left Trunk Edge',
+        title: 'Cut Left Trunk & Branch Base',
         instruction:
-          'Click the lower-left vertical guide to cut away the left base scrap.',
+          'Click the lower-left L-shaped guide to cut along the trunk and under the branch.',
       },
       {
         stepNumber: 6,
-        title: 'Trim Right Trunk Edge',
+        title: 'Cut Right Trunk & Branch Base',
         instruction:
-          'Click the final dashed guide to reveal your finished newspaper Christmas tree.',
+          'Click the final L-shaped guide to free your newspaper Christmas tree.',
       },
     ],
   },
@@ -86,7 +86,7 @@ export const CRAFT_PATTERNS: Record<CraftPatternId, CraftPatternSpec> = {
         stepNumber: 4,
         title: 'Cut Bottom-Left V-Notch',
         instruction:
-          'Click the final dashed V-line to complete your newspaper Christmas star.',
+          'Click the final dashed V-line to free your newspaper Christmas star.',
       },
     ],
   },
@@ -110,7 +110,6 @@ export interface CutStepRuntime {
 export interface BuiltCraftModel {
   root: THREE.Group;
   steps: CutStepRuntime[];
-  finishingGroup: THREE.Group;
   dispose: () => void;
 }
 
@@ -350,13 +349,9 @@ export function buildCraftModel(
   const disposables: Array<{ dispose: () => void }> = [];
   const steps: CutStepRuntime[] = [];
 
-  const finishingGroup = new THREE.Group();
-  finishingGroup.visible = false;
-  root.add(finishingGroup);
-
   if (patternId === 'tree') {
-    const W = 1.45;
-    const H = 1.75;
+    const W = 1.65;
+    const H = 1.8;
     const uvBounds: UVBounds = { minX: -W, maxX: W, minZ: -H, maxZ: H };
 
     // Static 3-Tiered Newspaper Pine Tree Centerpiece
@@ -364,8 +359,8 @@ export function buildCraftModel(
       root,
       [
         [0, -H],
-        [0.85, -0.55],
-        [-0.85, -0.55],
+        [0.82, -0.58],
+        [-0.82, -0.58],
       ],
       0.02,
       uvBounds,
@@ -375,10 +370,10 @@ export function buildCraftModel(
     addPaperMesh(
       root,
       [
-        [-0.48, -0.55],
-        [0.48, -0.55],
-        [1.35, 0.72],
-        [-1.35, 0.72],
+        [-0.46, -0.58],
+        [0.46, -0.58],
+        [1.24, 0.68],
+        [-1.24, 0.68],
       ],
       0.02,
       uvBounds,
@@ -388,8 +383,8 @@ export function buildCraftModel(
     addPaperMesh(
       root,
       [
-        [-0.28, 0.72],
-        [0.28, 0.72],
+        [-0.28, 0.68],
+        [0.28, 0.68],
         [0.28, H],
         [-0.28, H],
       ],
@@ -448,18 +443,19 @@ export function buildCraftModel(
       });
     };
 
-    // 1. Top-Left Peak Cut
+    // 1. Top-Left Peak Cut (horizontal notch from edge + top-left slope)
     makeCutStep(
       0,
       [
-        [-0.85, -0.55],
+        [-W, -0.58],
+        [-0.82, -0.58],
         [0, -H],
       ],
       [
         [
           [0, -H],
-          [-0.85, -0.55],
-          [-W, -0.55],
+          [-0.82, -0.58],
+          [-W, -0.58],
           [-W, -H],
         ],
       ],
@@ -467,130 +463,107 @@ export function buildCraftModel(
       -0.28
     );
 
-    // 2. Top-Right Peak Cut
+    // 2. Top-Right Peak Cut (horizontal notch from edge + top-right slope)
     makeCutStep(
       1,
       [
-        [0.85, -0.55],
+        [W, -0.58],
+        [0.82, -0.58],
         [0, -H],
       ],
       [
         [
           [0, -H],
           [W, -H],
-          [W, -0.55],
-          [0.85, -0.55],
+          [W, -0.58],
+          [0.82, -0.58],
         ],
       ],
       new THREE.Vector3(1.35, -0.02, -0.55),
       0.26
     );
 
-    // 3. Mid-Left Pine Tier Cut (includes the horizontal tier notch from -0.85 to -0.48!)
+    // 3. Mid-Left Pine Tier Cut (outer edge -> branch tip -> diagonal -> inner top notch)
     makeCutStep(
       2,
       [
-        [-1.35, 0.72],
-        [-0.48, -0.55],
+        [-W, 0.68],
+        [-1.24, 0.68],
+        [-0.46, -0.58],
+        [-0.82, -0.58],
       ],
       [
         [
-          [-0.48, -0.55],
-          [-1.35, 0.72],
-          [-W, 0.72],
-          [-W, -0.55],
+          [-0.46, -0.58],
+          [-1.24, 0.68],
+          [-W, 0.68],
+          [-W, -0.58],
         ],
       ],
-      new THREE.Vector3(-1.45, -0.015, 0.15),
+      new THREE.Vector3(-1.45, -0.015, 0.12),
       -0.22
     );
 
-    // 4. Mid-Right Pine Tier Cut
+    // 4. Mid-Right Pine Tier Cut (outer edge -> branch tip -> diagonal -> inner top notch)
     makeCutStep(
       3,
       [
-        [1.35, 0.72],
-        [0.48, -0.55],
+        [W, 0.68],
+        [1.24, 0.68],
+        [0.46, -0.58],
+        [0.82, -0.58],
       ],
       [
         [
-          [0.48, -0.55],
-          [W, -0.55],
-          [W, 0.72],
-          [1.35, 0.72],
+          [0.46, -0.58],
+          [W, -0.58],
+          [W, 0.68],
+          [1.24, 0.68],
         ],
       ],
-      new THREE.Vector3(1.45, -0.015, 0.15),
+      new THREE.Vector3(1.45, -0.015, 0.12),
       0.22
     );
 
-    // 5. Left Trunk Base Cut
+    // 5. Left Trunk & Branch Base Cut (bottom edge -> trunk -> under-branch notch)
     makeCutStep(
       4,
       [
         [-0.28, H],
-        [-0.28, 0.72],
+        [-0.28, 0.68],
+        [-1.24, 0.68],
       ],
       [
         [
-          [-0.28, 0.72],
+          [-0.28, 0.68],
           [-0.28, H],
           [-W, H],
-          [-W, 0.72],
+          [-W, 0.68],
         ],
       ],
-      new THREE.Vector3(-1.35, -0.01, 0.75),
+      new THREE.Vector3(-1.35, -0.01, 0.72),
       -0.18
     );
 
-    // 6. Right Trunk Base Cut
+    // 6. Right Trunk & Branch Base Cut (bottom edge -> trunk -> under-branch notch)
     makeCutStep(
       5,
       [
         [0.28, H],
-        [0.28, 0.72],
+        [0.28, 0.68],
+        [1.24, 0.68],
       ],
       [
         [
-          [0.28, 0.72],
-          [W, 0.72],
+          [0.28, 0.68],
+          [W, 0.68],
           [W, H],
           [0.28, H],
         ],
       ],
-      new THREE.Vector3(1.35, -0.01, 0.75),
+      new THREE.Vector3(1.35, -0.01, 0.72),
       0.18
     );
-
-    // Gold Extruded Paper Star Topper on completion
-    const starShape = new THREE.Shape();
-    for (let i = 0; i < 10; i++) {
-      const rad = i % 2 === 0 ? 0.25 : 0.11;
-      const a = (i * Math.PI) / 5 - Math.PI / 2;
-      const sx = Math.cos(a) * rad;
-      const sy = Math.sin(a) * rad;
-      if (i === 0) starShape.moveTo(sx, sy);
-      else starShape.lineTo(sx, sy);
-    }
-    starShape.closePath();
-    const starGeo = new THREE.ExtrudeGeometry(starShape, {
-      depth: 0.032,
-      bevelEnabled: true,
-      bevelThickness: 0.008,
-      bevelSize: 0.008,
-      bevelSegments: 2,
-    });
-    const starMat = new THREE.MeshStandardMaterial({
-      color: 0xd4a032,
-      roughness: 0.3,
-      metalness: 0.65,
-    });
-    const starMesh = new THREE.Mesh(starGeo, starMat);
-    starMesh.rotation.x = Math.PI / 2;
-    starMesh.position.set(0, 0.055, -H - 0.1);
-    starMesh.castShadow = true;
-    finishingGroup.add(starMesh);
-    disposables.push(starGeo, starMat);
   } else {
     // 4-Point Christmas Star cut cleanly from Diamond Square (S = 1.75)
     const S = 1.75;
@@ -724,30 +697,11 @@ export function buildCraftModel(
         cut: false,
       });
     });
-
-    // Crimson twine center tie & top hanging loop
-    const knotGeo = new THREE.TorusGeometry(0.13, 0.026, 12, 24);
-    const knotMat = new THREE.MeshStandardMaterial({
-      color: 0x9e2a2b,
-      roughness: 0.72,
-    });
-    const knotMesh = new THREE.Mesh(knotGeo, knotMat);
-    knotMesh.rotation.x = Math.PI / 2;
-    knotMesh.position.set(0, 0.045, 0);
-
-    const loopGeo = new THREE.TorusGeometry(0.2, 0.02, 10, 28);
-    const loopMesh = new THREE.Mesh(loopGeo, knotMat);
-    loopMesh.rotation.x = Math.PI / 2;
-    loopMesh.position.set(0, 0.03, -S - 0.16);
-
-    finishingGroup.add(knotMesh, loopMesh);
-    disposables.push(knotGeo, knotMat, loopGeo);
   }
 
   return {
     root,
     steps,
-    finishingGroup,
     dispose: () => {
       disposables.forEach((d) => d.dispose());
     },

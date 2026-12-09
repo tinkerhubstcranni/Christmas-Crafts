@@ -318,10 +318,7 @@ export default function App() {
                     item.svgType && <CraftDiagramSvg type={item.svgType} />
                   )}
 
-                  <p className="mt-4 font-mono text-xs text-[#9E2A2B] tabular-nums">
-                    {item.number} · {item.materials}
-                  </p>
-                  <h3 className="mt-1.5 font-display text-xl font-semibold text-[#181C19]">
+                  <h3 className="mt-4 font-display text-xl font-semibold text-[#181C19]">
                     {item.title}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-[#4B524C]">
@@ -347,21 +344,6 @@ export default function App() {
                 <h2 className="mt-2 font-display text-3xl font-semibold text-white">
                   The Santa&apos;s Rules
                 </h2>
-                <p className="mt-4 text-sm leading-relaxed text-[#D7E0DA]">
-                  Follow these guidelines so every maker enjoys a safe, fair,
-                  and genuinely sustainable Christmas crafting session in Room
-                  116.
-                </p>
-
-                <div className="mt-6 rounded-lg border border-white/15 bg-[#102B20] p-4">
-                  <p className="font-mono text-xs text-[#E5C77B]">
-                    Maker Packing Reminder
-                  </p>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[#E9EEEB]">
-                    Pack scissors, glue, tape, thread, and clean waste items
-                    before arriving at 12:00 PM.
-                  </p>
-                </div>
               </div>
 
               <div className="lg:col-span-8">

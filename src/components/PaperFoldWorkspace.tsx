@@ -27,7 +27,7 @@ import {
   createWoodDeskTexture,
 } from './three/paperTextures';
 
-function playScissorSnipSound(isComplete: boolean) {
+function playScissorSnipSound() {
   try {
     const AudioCtx =
       window.AudioContext ||
@@ -69,13 +69,10 @@ function playScissorSnipSound(isComplete: boolean) {
 
     playSnip(0, 2400);
     playSnip(0.16, 2650);
-    if (isComplete) {
-      playSnip(0.32, 2900);
-    }
 
     window.setTimeout(() => {
       ctx.close().catch(() => {});
-    }, 600);
+    }, 500);
   } catch {
     // Ignore audio errors if blocked
   }
@@ -92,14 +89,34 @@ function samplePolyline(
     outDir.set(0, 0, -1);
     return;
   }
-  const segCount = pts.length - 1;
-  const scaled = THREE.MathUtils.clamp(t, 0, 1) * segCount;
-  const segIdx = Math.min(segCount - 1, Math.floor(scaled));
-  const localT = scaled - segIdx;
-  const a = pts[segIdx];
-  const b = pts[segIdx + 1];
-  outPos.lerpVectors(a, b, localT);
-  outDir.subVectors(b, a).normalize();
+
+  let totalLen = 0;
+  for (let i = 0; i < pts.length - 1; i++) {
+    totalLen += pts[i].distanceTo(pts[i + 1]);
+  }
+  if (totalLen <= 1e-6) {
+    outPos.copy(pts[0]);
+    outDir.set(0, 0, -1);
+    return;
+  }
+
+  const targetDist = THREE.MathUtils.clamp(t, 0, 1) * totalLen;
+  let accum = 0;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const a = pts[i];
+    const b = pts[i + 1];
+    const segLen = a.distanceTo(b);
+    if (accum + segLen >= targetDist || i === pts.length - 2) {
+      const localT =
+        segLen > 1e-6
+          ? THREE.MathUtils.clamp((targetDist - accum) / segLen, 0, 1)
+          : 0;
+      outPos.lerpVectors(a, b, localT);
+      outDir.subVectors(b, a).normalize();
+      return;
+    }
+    accum += segLen;
+  }
 }
 
 export default function PaperFoldWorkspace() {
@@ -146,7 +163,6 @@ export default function PaperFoldWorkspace() {
         }
         s.highlightGroup.visible = idx === cutCount;
       });
-      model.finishingGroup.visible = cutCount >= model.steps.length;
       requestRenderRef.current();
     }
   }, [cutCount]);
@@ -169,7 +185,6 @@ export default function PaperFoldWorkspace() {
       s.scrapProgress = 0;
       s.highlightGroup.visible = idx === 0;
     });
-    nextModel.finishingGroup.visible = false;
     scene.add(nextModel.root);
     craftModelRef.current = nextModel;
     cutCountRef.current = 0;
@@ -180,13 +195,15 @@ export default function PaperFoldWorkspace() {
 
   const triggerCutStep = useCallback(
     (stepIdx: number) => {
+      if (stepIdx !== cutCountRef.current || cutCountRef.current >= totalSteps) {
+        return;
+      }
+      if (soundEnabledRef.current) {
+        playScissorSnipSound();
+      }
       setCutCount((prev) => {
         if (stepIdx !== prev || prev >= totalSteps) return prev;
-        const next = prev + 1;
-        if (soundEnabledRef.current) {
-          playScissorSnipSound(next >= totalSteps);
-        }
-        return next;
+        return prev + 1;
       });
     },
     [totalSteps]
@@ -469,11 +486,12 @@ export default function PaperFoldWorkspace() {
     const _pos = new THREE.Vector3();
     const _dir = new THREE.Vector3();
     const _targetScissorPos = new THREE.Vector3();
+    const _lookTarget = new THREE.Vector3();
     const _targetScissorQuat = new THREE.Quaternion();
     const _lookMat = new THREE.Matrix4();
     const _tiltQuat = new THREE.Quaternion().setFromAxisAngle(
       new THREE.Vector3(1, 0, 0),
-      0.26
+      0.22
     );
     const _up = new THREE.Vector3(0, 1, 0);
 
@@ -582,7 +600,7 @@ export default function PaperFoldWorkspace() {
             }
           }
 
-          // Animate 3D Brass Scissors
+          // Animate 3D Brass Scissors along the dashed line
           if (activeCuttingStep) {
             samplePolyline(
               activeCuttingStep.pathPoints,
@@ -590,25 +608,23 @@ export default function PaperFoldWorkspace() {
               _pos,
               _dir
             );
-            _targetScissorPos.copy(_pos).addScaledVector(_dir, 0.22);
-            _targetScissorPos.y += 0.22;
+            // Offset back along -_dir so the midpoint of the blades cuts directly over _pos
+            _targetScissorPos.copy(_pos).addScaledVector(_dir, -0.4);
+            _targetScissorPos.y += 0.2;
 
             // Point blades (-Z) along _dir
-            _lookMat.lookAt(
-              _targetScissorPos,
-              _targetScissorPos.clone().add(_dir),
-              _up
-            );
+            _lookTarget.copy(_targetScissorPos).add(_dir);
+            _lookMat.lookAt(_targetScissorPos, _lookTarget, _up);
             _targetScissorQuat.setFromRotationMatrix(_lookMat);
             _targetScissorQuat.multiply(_tiltQuat);
 
             rig.group.position.lerp(
               _targetScissorPos,
-              1 - Math.exp(-16 * delta)
+              1 - Math.exp(-18 * delta)
             );
             rig.group.quaternion.slerp(
               _targetScissorQuat,
-              1 - Math.exp(-16 * delta)
+              1 - Math.exp(-18 * delta)
             );
 
             // Snipping blade oscillation
@@ -639,30 +655,6 @@ export default function PaperFoldWorkspace() {
               );
               needsFollowUp = true;
             }
-          }
-
-          // Subtle display lift & tilt once all cuts finish
-          const allCut =
-            cutCountRef.current >= model.steps.length && !activeCuttingStep;
-          const targetLiftY = allCut ? 0.14 : 0;
-          const targetTiltX = allCut ? -0.16 : 0;
-          if (
-            Math.abs(model.root.position.y - targetLiftY) > 0.002 ||
-            Math.abs(model.root.rotation.x - targetTiltX) > 0.002
-          ) {
-            model.root.position.y = THREE.MathUtils.damp(
-              model.root.position.y,
-              targetLiftY,
-              6.5,
-              delta
-            );
-            model.root.rotation.x = THREE.MathUtils.damp(
-              model.root.rotation.x,
-              targetTiltX,
-              6.5,
-              delta
-            );
-            needsFollowUp = true;
           }
         }
 
